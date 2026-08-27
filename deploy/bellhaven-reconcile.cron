@@ -1,0 +1,3 @@
+# Install with: crontab deploy/bellhaven-reconcile.cron after editing paths for the host.
+# The protected env file must export BELLHAVEN_CRM_TOKEN and BELLHAVEN_DB.
+15 6 * * * . /opt/bellhaven-reconcile/.env && cd /opt/bellhaven-reconcile && /usr/bin/env python -m bellhaven_reconcile.pipeline run >> /opt/bellhaven-reconcile/logs/reconcile.log 2>&1
